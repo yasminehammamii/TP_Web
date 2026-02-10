@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+  </head>
+  <body>
+    <h1 id="prix"></h1>
+<button onclick="confirmer()">Confirmer l'achat</button>
+
+<script>
+  let prixHT = parseFloat(prompt("Entrez le prix HT :"));
+  let tva = parseFloat(prompt("Entrez le taux de TVA :"));
+
+  let tauxTVA = (tva / 100) + 1;
+  let prixTTC = prixHT * tauxTVA;
+
+  let element = document.getElementById("prix");
+  element.innerText = "Prix TTC : " + prixTTC;
+
+  if (prixTTC > 100) {
+    element.style.color = "red";
+  } else {
+    element.style.color = "green";
+  }
+
+  function confirmer() {
+    let confirmation = confirm("Voulez-vous confirmer l'achat ?");
+
+    if (confirmation === true) {
+      document.write("L’utilisateur peut confirmer l’achat.");
+    }
+  }
+</script>
+
+  </body>
+</html>
